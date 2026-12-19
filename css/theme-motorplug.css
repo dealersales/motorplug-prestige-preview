@@ -1,0 +1,435 @@
+/* ==========================================================================
+   Motorplug — Prestige skin (option 2)
+   Loaded after css/theme-prestige.css.
+
+   Prestige ships brass #b08d3f on warm paper. Motorplug's own mark is black
+   with #FFA060, and #FFA060 cannot carry text on paper (1.9:1), so the skin
+   splits the two oranges by job:
+
+     --ph-brass     #a84a0c  text, links, icons on paper   (5.4:1 on #faf8f4)
+     --ph-brass-lt  #ffa060  display type and marks on ink (10.4:1 on #0e0d0c)
+     --ph-gold      #ffa060  the "open now" badge on the ink footer
+
+   The header bar goes ink so the dealer's black-background logo drops in as
+   supplied, with white nav and an orange rule under the active item. The
+   trust strip becomes the light-orange band with black type.
+   ========================================================================== */
+
+:root,
+[data-bs-theme=light],
+[data-bs-theme=dark] {
+    --ph-ink: #0e0d0c;
+    --ph-ink-2: #1a1815;
+    --ph-ink-3: #26221d;
+    --ph-brass: #a84a0c;
+    --ph-brass-lt: #ffa060;
+    --ph-gold: #ffa060;
+    --ph-orange: #ffa060;
+    --ph-orange-d: #e0762c;
+
+    --bs-primary: #0e0d0c;
+    --bs-primary-rgb: 14, 13, 12;
+    --bs-secondary: #a84a0c;
+    --bs-secondary-rgb: 168, 74, 12;
+    --bs-link-color: #0e0d0c;
+    --bs-link-hover-color: #a84a0c;
+}
+
+/* --- Header bar: ink, so the supplied logo sits on its own black ground --- */
+.ph-bar {
+    background: var(--ph-ink);
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+.ph-nav a { color: rgba(255, 255, 255, .86); }
+.ph-nav a:hover { color: #fff; }
+.ph-nav a.active { color: #fff; }
+.ph-nav a:after { background: var(--ph-orange); }
+.ph-phone { color: #fff; }
+.ph-phone i { color: var(--ph-orange); }
+.ph-bar .btn-secondary {
+    background-color: var(--ph-orange);
+    border-color: var(--ph-orange);
+    color: #000;
+}
+.ph-bar .btn-secondary:hover,
+.ph-bar .btn-secondary:focus { background-color: #fff; border-color: #fff; color: #000; }
+.ph-burger { color: #fff; border-color: rgba(255, 255, 255, .3); }
+
+/* --- Buttons -------------------------------------------------------------- */
+.btn-secondary,
+.btn.btn-secondary,
+.btn-secondary-d,
+.ph-cta-band .btn-secondary {
+    background-color: var(--ph-orange);
+    border-color: var(--ph-orange);
+    color: #000;
+}
+.btn-secondary:hover,
+.btn-secondary:focus,
+.btn.btn-secondary:hover,
+.btn.btn-secondary:focus,
+.btn-secondary-d:hover,
+.btn-secondary-d:focus {
+    background-color: var(--ph-orange-d);
+    border-color: var(--ph-orange-d);
+    color: #000;
+}
+
+/* --- Trust strip: the light-orange band ----------------------------------- */
+.ph-trust {
+    background: var(--ph-orange);
+    border-bottom: 1px solid rgba(0, 0, 0, .18);
+}
+.ph-trust-grid { background: rgba(0, 0, 0, .18); }
+.ph-trust-item { background: var(--ph-orange); }
+.ph-trust-item .t { color: #000; }
+.ph-trust-item i { color: #000; }
+.ph-trust-item .s { color: rgba(0, 0, 0, .8); }
+
+/* --- Hero ----------------------------------------------------------------- */
+.ph-hero-title em { color: var(--ph-orange); }
+
+/* --- Section eyebrows on paper ------------------------------------------- */
+.ph-sec--paper .ph-eyebrow,
+.ph-sec--white .ph-eyebrow,
+.ph-sec--paper2 .ph-eyebrow { color: var(--ph-brass); }
+.ph-eyebrow:before { background: var(--ph-brass); }
+.ph-sec--ink .ph-eyebrow:before,
+.ph-hero .ph-eyebrow:before { background: var(--ph-orange); }
+
+/* --- Footer: ink ground, orange detail ----------------------------------- */
+.ph-footer { background: var(--ph-ink); }
+
+/* --- Servicing cards, reused from the servicing catalogue ---------------- */
+.mp-svc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--ph-line); border: 1px solid var(--ph-line); }
+@media (max-width: 991.98px) { .mp-svc-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 575.98px) { .mp-svc-grid { grid-template-columns: 1fr; } }
+.mp-svc { background: #fff; padding: 1.75rem 1.5rem; text-decoration: none; color: inherit; display: block; transition: background .2s ease; }
+.mp-svc:hover { background: var(--ph-paper-2); }
+.mp-svc i { color: var(--ph-brass); font-size: 1.4rem; margin-bottom: .9rem; display: block; }
+.mp-svc h3 { font-size: 1.28rem; margin-bottom: .35rem; }
+.mp-svc p { color: var(--ph-muted); margin: 0; font-size: .95rem; }
+.mp-svc-grid--ink { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .14); }
+.mp-svc-grid--ink .mp-svc { background: var(--ph-ink); color: #fff; }
+.mp-svc-grid--ink .mp-svc:hover { background: var(--ph-ink-2); }
+.mp-svc-grid--ink .mp-svc i { color: var(--ph-orange); }
+.mp-svc-grid--ink .mp-svc p { color: rgba(255, 255, 255, .7); }
+
+/* --- BookMyGarage widget: white widget, white card ----------------------- */
+.mp-widget-card { background: #fff; border: 1px solid var(--ph-line); }
+.mp-widget-card iframe { display: block; }
+
+/* --- Contrast repairs on inherited Prestige/Bootstrap partials -------------- */
+/* Bootstrap's .text-bg-* sets colour on the container but headings keep the
+   dark heading colour, so dark cards ended up with dark headings. */
+:is(.text-bg-primary, .text-bg-primary-l, .text-bg-primary-d, .text-bg-dark)
+    :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6) { color: #fff; }
+
+/* The "What doesn't" list title shipped grey on paper (2.9:1). */
+.ph-sell-no .ph-sell-contrast-title { color: #6f6b64; }
+
+/* Stock card Finance button carries Bootstrap's .text-white — force it ink. */
+.vehicle .sl-btns .btn-finance.text-white { color: var(--ph-ink) !important; }
+
+/* Open/Closed pill: white on WhatsApp green was 1.98:1 — ink on green is 10.3:1. */
+.ph-open-state { color: #0e0d0c; }
+.ph-open-state.is-closed { color: #fff; }
+
+/* Partner note grey was 3.79:1 on paper-2. */
+.ph-partner-band .ph-partner-note,
+.ph-partner-note { color: #6f6b64; }
+
+/* Outline buttons inside the dark cards need white type and a white rule. */
+:is(.text-bg-primary, .text-bg-primary-l, .text-bg-primary-d, .text-bg-dark) .btn-outline-secondary {
+    color: #fff !important;
+    border-color: rgba(255, 255, 255, .6) !important;
+}
+:is(.text-bg-primary, .text-bg-primary-l, .text-bg-primary-d, .text-bg-dark) .btn-outline-secondary:hover {
+    background: #fff;
+    color: var(--ph-ink);
+    border-color: #fff;
+}
+
+/* Bootstrap's danger red on the form's grey background was 4.06:1 — darken it. */
+.text-danger { color: #b02a37 !important; }
+
+/* Inner-page banner: the supplied photograph has bright signage behind the
+   subtitle, so the scrim goes a touch deeper and the type gets a shadow. */
+#hero-wrap:after {
+    background: linear-gradient(180deg, rgba(8, 8, 10, .62) 0%, rgba(8, 8, 10, .55) 40%, rgba(8, 8, 10, .82) 100%);
+}
+#hero-wrap .hero-caption h1,
+#hero-wrap .hero-caption h1 span {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .92), 0 4px 20px rgba(0, 0, 0, .75);
+}
+
+/* Mobile burger sits on the ink header bar: white bars, no white box. */
+.ph-bar .ph-burger {
+    background: transparent;
+    border-color: rgba(255, 255, 255, .45);
+    color: #fff;
+}
+
+/* CTA band: the photo was painting over the gradient (:before sits under a
+   positioned child), so the copy sat on bare bright tarmac. Stack it properly. */
+.ph-cta-band .bg { z-index: 0; }
+.ph-cta-band:before { z-index: 1; }
+.ph-cta-band .inner { z-index: 2; }
+.ph-cta-band p { color: rgba(255, 255, 255, .94); }
+
+/* White call button on the CTA band (white fill, ink text). */
+.btn.mp-btn-white {
+    background: #fff;
+    color: #0e0d0c !important;
+    border: 1px solid #fff;
+}
+.btn.mp-btn-white:hover,
+.btn.mp-btn-white:focus {
+    background: transparent;
+    color: #fff !important;
+    border-color: #fff;
+}
+
+/* --- Servicing dropdown ---------------------------------------------------- */
+.ph-nav-drop { position: relative; }
+.ph-nav-drop > a { padding-right: .85rem; }
+.ph-nav-drop > a:before {
+    content: "";
+    position: absolute; right: 0; top: 50%;
+    width: 5px; height: 5px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-70%) rotate(45deg);
+}
+.ph-nav-menu {
+    position: absolute;
+    top: 100%; left: -1rem;
+    min-width: 234px;
+    background: #fff;
+    border: 1px solid var(--ph-line);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .18);
+    padding: .35rem 0;
+    display: none;
+    z-index: 70;
+}
+.ph-nav-drop:hover .ph-nav-menu,
+.ph-nav-drop:focus-within .ph-nav-menu { display: block; }
+.ph-nav-menu a {
+    display: block;
+    padding: .5rem 1rem;
+    font-size: .82rem;
+    font-weight: 600;
+    letter-spacing: .01em;
+    text-transform: none;
+    white-space: nowrap;
+}
+.ph-nav-menu a:after { display: none; }
+.ph-nav-menu a:hover,
+.ph-nav-menu a:focus { background: var(--ph-paper-2); color: var(--ph-brass); }
+
+/* Mobile menu: the same service links, indented under Servicing & MOT */
+.ph-nav-sub { list-style: none; margin: .1rem 0 .5rem; padding: 0 0 0 .9rem; }
+.ph-nav-sub a {
+    display: block;
+    padding: .3rem 0;
+    font-size: .85rem;
+    color: var(--ph-muted);
+    text-decoration: none;
+}
+.ph-nav-sub a:hover { color: var(--ph-ink); }
+
+/* Dropdown links sit on a white panel, so they take ink, not the header white. */
+.ph-nav .ph-nav-menu a { color: var(--ph-ink); }
+.ph-nav .ph-nav-menu a:hover,
+.ph-nav .ph-nav-menu a:focus { color: var(--ph-brass); }
+
+/* Header CTAs must not wrap the nav into three lines */
+.ph-bar .btn { white-space: nowrap; }
+
+/* Keep the nav labels on one line now the header carries two CTAs */
+.ph-nav a { white-space: nowrap; }
+@media (max-width: 1599.98px) { .ph-nav { gap: 1.15rem; } }
+@media (max-width: 1399.98px) { .ph-nav { gap: .85rem; } .ph-nav a { letter-spacing: .08em; } }
+
+/* Below xxl there is only room for one header CTA — the orange Enquire Now
+   wins; Book a Service is the first item in the Servicing dropdown and the
+   first button in the mobile menu. (1440, not 1400: two CTAs overflow the bar
+   by 5px at 1400.) */
+@media (max-width: 1439.98px) {
+    .ph-bar .ph-cta-book { display: none !important; }
+}
+
+/* --- Bikes page ------------------------------------------------------------ */
+.mp-bike-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+.mp-bike-card {
+    position: relative;
+    background: #fff;
+    border: 1px solid var(--ph-line);
+    overflow: hidden;
+}
+.mp-bike-card img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+.mp-bike-card .mp-bike-body { padding: 1rem 1.1rem 1.2rem; }
+.mp-bike-card h3 { font-size: 1.15rem; margin: 0 0 .3rem; }
+.mp-bike-card .mp-bike-meta {
+    font-size: .85rem;
+    color: var(--ph-muted);
+    margin: 0 0 .6rem;
+}
+.mp-bike-card .mp-bike-price {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0;
+}
+.mp-bike-flag {
+    position: absolute;
+    top: .75rem; left: .75rem;
+    z-index: 2;
+    background: var(--ph-ink);
+    color: #fff;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    padding: .3rem .55rem;
+}
+.mp-bike-card.is-sold img { opacity: .75; }
+.mp-bike-card.is-sold .mp-bike-price { color: var(--ph-muted); }
+.mp-bike-empty {
+    border: 1px dashed var(--ph-line);
+    background: #fff;
+    padding: 2.25rem 1.5rem;
+    text-align: center;
+}
+
+/* --- 18 Dec (Jon): brighter banner photographs, even scrim, no dark side --- */
+/* Home hero: was a .82 -> .05 left-to-right fade that blacked out the left. */
+.ph-hero:before {
+    background: linear-gradient(180deg, rgba(10, 10, 12, .34) 0%, rgba(10, 10, 12, .12) 34%, rgba(10, 10, 12, .38) 100%);
+}
+.ph-hero .ph-hero-title,
+.ph-hero .ph-hero-sub,
+.ph-hero .ph-eyebrow {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 8px 30px rgba(0, 0, 0, .55);
+}
+.ph-hero .ph-hero-sub { text-shadow: 0 1px 3px rgba(0, 0, 0, .85), 0 2px 18px rgba(0, 0, 0, .6); }
+.ph-hero .ph-hero-actions .btn-outline-light { text-shadow: 0 1px 2px rgba(0, 0, 0, .55); }
+
+/* "We buy cars too" band: was .97 -> .35 across the band. Flat and lighter. */
+.ph-cta-band:before {
+    background: linear-gradient(180deg, rgba(8, 8, 10, .30) 0%, rgba(8, 8, 10, .26) 45%, rgba(8, 8, 10, .44) 100%);
+}
+.ph-cta-band h2 {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .55), 0 8px 30px rgba(0, 0, 0, .55);
+}
+.ph-cta-band p {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 2px 18px rgba(0, 0, 0, .65);
+}
+
+/* Softer-than-scrim: a local glow behind the copy only, so the photo stays
+   bright edge to edge but the small subtitle never sits on a pale patch. */
+.ph-hero-copy { position: relative; }
+.ph-hero-copy:before {
+    content: "";
+    position: absolute;
+    inset: -2.5rem -4rem -2.5rem -3rem;
+    background: radial-gradient(120% 100% at 25% 55%, rgba(0, 0, 0, .5), rgba(0, 0, 0, 0) 72%);
+    pointer-events: none;
+    z-index: -1;
+}
+.ph-cta-band .inner { position: relative; }
+.ph-cta-band .inner:before {
+    content: "";
+    position: absolute;
+    inset: -2rem -3rem -2rem -3rem;
+    background: radial-gradient(90% 110% at 20% 50%, rgba(0, 0, 0, .45), rgba(0, 0, 0, 0) 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+.ph-cta-band .inner > * { position: relative; z-index: 1; }
+
+/* Inner-page banner: lighter, still vertical only (no side fade). */
+#hero-wrap:after {
+    background: linear-gradient(180deg, rgba(8, 8, 10, .42) 0%, rgba(8, 8, 10, .32) 40%, rgba(8, 8, 10, .58) 100%);
+}
+
+/* --- Why choose Motorplug: the dealer's own six reasons -------------------- */
+.mp-why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+@media (max-width: 991.98px) { .mp-why-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 575.98px) { .mp-why-grid { grid-template-columns: 1fr; } }
+.mp-why {
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid rgba(255, 255, 255, .14);
+    padding: 1.5rem 1.4rem;
+}
+.mp-why-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px; height: 44px;
+    margin-bottom: 1rem;
+    background: rgba(255, 160, 96, .16);
+    color: var(--ph-orange);
+    font-size: 1.05rem;
+}
+.mp-why h3 { color: #fff; font-size: 1.15rem; margin: 0 0 .4rem; }
+.mp-why p { color: rgba(255, 255, 255, .74); font-size: .95rem; margin: 0; }
+.mp-why-note {
+    margin: 1.25rem 0 0;
+    padding: .9rem 1.2rem;
+    text-align: center;
+    font-weight: 600;
+    color: var(--ph-orange);
+    background: rgba(255, 160, 96, .08);
+    border: 1px solid rgba(255, 160, 96, .35);
+}
+
+/* --- Header: one orange CTA (Enquire Now); Book a Service goes outline ----- */
+.ph-bar .btn-secondary.btn-sm,
+.ph-bar .ph-cta-enquire { font-weight: 700; }
+
+/* --- 18 Dec (Jon): mobile + iPad ------------------------------------------- */
+/* Taller logo on the phone: 32px was a speck next to the burger. */
+/* NB: critical.css sets `header[id^=header] .logo img` (specificity 0,2,2)
+   and wins over `.ph-bar .logo img` (0,2,1) — hence the header prefix here. */
+@media (max-width: 991.98px) {
+    header[id^=header] .ph-bar .logo img { height: 46px; }
+}
+@media (max-width: 575.98px) {
+    header[id^=header] .ph-bar .logo img { height: 42px; }
+}
+
+/* Both CTAs under the logo bar below xl — Book a Service and Enquire Now. */
+.ph-mcta {
+    background: var(--ph-ink);
+    border-top: 1px solid rgba(255, 255, 255, .12);
+    padding: .55rem 0;
+}
+.ph-mcta .btn { flex: 1 1 0; font-size: .8rem; }
+
+/* Right-hand rail (Find Us / Search / Chat) on every width, not just xl.
+   Below xl the labels go and the tabs shrink so they stay clear of content. */
+#fixed-btns { z-index: 1035; }
+@media (max-width: 1199.98px) {
+    #fixed-btns { gap: .3rem !important; padding: .3rem .25rem !important; }
+    #fixed-btns .small { display: none; }
+    #fixed-btns .btn { width: 40px; height: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+}
+
+/* The three side tabs dock along the bottom on phone and iPad, in place of
+   Filter Results / Adjust Finance / Call Us. Safe-area pad keeps the labels
+   clear of the iPhone home indicator. */
+#fixed-mobile-btns { padding-bottom: calc(.5rem + env(safe-area-inset-bottom)); }
+#fixed-mobile-btns a { flex: 1 1 0; }
